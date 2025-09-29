@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LightningRoove Media</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Alpine.js for lightweight interactivity -->
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-black text-white font-sans">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-black bg-opacity-80 backdrop-blur-md shadow-lg">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="relative flex items-center justify-between h-16">
+
+        <!-- Left: Logo + small label on md+ -->
+        <div class="flex items-center gap-3">
+          <!-- Simple circular mark -->
+          <div class="w-10 h-10 flex items-center justify-center rounded-full bg-green-500 shadow-md backdrop-blur">
+            <!-- optional small icon text -->
+            <span class="text-black font-bold text-sm">LGM</span>
+          </div>
+
+          <!-- visible from md up -->
+          <div class="hidden md:block">
+            <span class="text-sm md:text-base font-semibold tracking-wider">LIGHTNINGROOVE <span class="font-normal">MEDIA</span></span>
+          </div>
+        </div>
+
+        <!-- Centered big title (always centered visually) -->
+        <div class="absolute left-0 right-0 pointer-events-none">
+          <h1 class="mx-auto w-max text-lg sm:text-xl md:text-2xl font-extrabold tracking-wide uppercase">
+            LIGHTNINGROOVE MEDIA
+          </h1>
+        </div>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center space-x-8 text-gray-300">
+          <a href="#home" class="hover:text-white">Home</a>
+          <a href="#services" class="hover:text-white">Services</a>
+          <a href="#about" class="hover:text-white">About</a>
+          <a href="#pricing" class="hover:text-white">Pricing</a>
+        </nav>
+
+        <!-- Mobile hamburger -->
+        <div class="md:hidden" x-data="{ open: false }">
+          <button @click="open = !open" aria-label="Open menu" class="p-2 -mr-2 focus:outline-none">
+            <svg x-show="!open" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg x-show="open" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- Mobile menu panel -->
+          <div x-show="open" x-transition.origin.top @click.away="open = false"
+               class="absolute top-16 left-0 w-full bg-black bg-opacity-90 backdrop-blur-lg flex flex-col space-y-4 p-6 shadow-lg">
+            <a href="#home" class="block text-white/90 py-2" @click="open = false">Home</a>
+            <a href="#services" class="block text-white/90 py-2" @click="open = false">Services</a>
+            <a href="#about" class="block text-white/90 py-2" @click="open = false">About</a>
+            <a href="#pricing" class="block text-white/90 py-2" @click="open = false">Pricing</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Push content down so fixed header doesn't overlap -->
+  <div class="pt-20"></div>
+
+  <!-- Main sections -->
+  <section id="home" class="py-16 text-center">
+    <h2 class="text-3xl font-bold mb-2">Welcome to LightningRoove</h2>
+    <p class="text-gray-400 max-w-2xl mx-auto">At LightningRoove Media, we believe growth isn’t just about running ads — it’s about building a brand that stands out, connects, and converts.
+We’re a team of creative strategists, content creators, and ad experts who help businesses cut through the noise with tailored campaigns.
+
+Our mission is simple:
+
+Create content that captures attention
+
+Run ads that bring clients, not just clicks
+
+Position your brand for long-term success
+
+From startups to established brands, we’ve helped businesses scale faster, smarter, and more sustainably..</p>
+  </section>
+
+  <section id="services" class="py-12 px-6 text-center">
+    <h2 class="text-3xl font-bold mb-10">Our Services</h2>
+    <div class="space-y-6 max-w-3xl mx-auto">
+  <div class="bg-gradient-to-br from-green-500/30 via-black/60 to-green-700/30 backdrop-blur-2xl border border-green-400/20 rounded-2xl p-6 shadow-lg">
+          <h3 class="text-xl font-semibold mb-2">Content Creation</h3>
+          <p class="text-gray-400">We create viral content that captures attention and converts<BR>it into money.</p>
+      </div>
+  <div class="bg-gradient-to-br from-green-500/30 via-black/60 to-green-700/30 backdrop-blur-2xl border border-green-400/20 rounded-2xl p-6 shadow-lg">
+        <h3 class="text-xl font-semibold mb-2">Paid Ads</h3>
+        <p class="text-gray-400">Meta & Google ad strategy used to bring clients,<br> not just clicks.</p>
+      </div>
+  <div class="bg-gradient-to-br from-green-500/30 via-black/60 to-green-700/30 backdrop-blur-2xl border border-green-400/20 rounded-2xl p-6 shadow-lg">
+          <h3 class="text-xl font-semibold mb-2">Brand Positioning</h3>
+          <p class="text-gray-400">We make your brand stand out in a crowded market<br>we help in position your brand value.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-16 px-6 text-center">
+    <h2 class="text-3xl font-bold mb-6">About Us</h2>
+    <p class="max-w-2xl mx-auto text-gray-400">
+      LightningRoove Media is a creative-driven digital agency built to help brands grow in today’s fast-moving world.
+We don’t believe in one-size-fits-all marketing — every strategy we craft is designed around your brand’s unique voice, audience, and goals.
+    </p>
+  </section>
+
+  <section id="pricing" class="py-16 px-6 text-center">
+    <h2 class="text-3xl font-bold mb-10">Pricing Plans</h2>
+    <div class="max-w-md mx-auto space-y-8">
+      <div class="bg-gradient-to-br from-green-500/30 via-black/60 to-green-700/30 backdrop-blur-2xl border border-green-400/20 rounded-2xl p-8 shadow-xl">
+        <h3 class="text-2xl font-semibold mb-2">Growth</h3>
+        <p class="text-gray-400 mb-4">For growing businesses</p>
+        <p class="text-3xl font-bold mb-6">1499<span class="text-lg font-normal">/mo</span></p>
+        <ul class="text-gray-300 text-left mb-6 space-y-2">
+          <li>✔ Everything in Starter</li>
+          <li>✔ Advanced Paid Ads</li>
+          <li>✔ Brand Positioning</li>
+          <li>✔ Bi-weekly Reporting</li>
+        </ul>
+        <button class="bg-green-500 hover:bg-green-600 text-black font-semibold px-6 py-3 rounded-full transition">
+          <a href="https://www.instagram.com/lightningroove7_?igsh=aDhkcWw0Z2l6OWdw" target="_blank" class="block w-full h-full">Choose Plan</a>
+        </button>
+      </div>
+
+      <div class="bg-gradient-to-br from-green-500/30 via-black/60 to-green-700/30 backdrop-blur-2xl border border-green-400/20 rounded-2xl p-8 shadow-xl">
+        <h3 class="text-2xl font-semibold mb-2">Elite</h3>
+        <p class="text-gray-400 mb-4">For established brands</p>
+        <p class="text-3xl font-bold mb-6">2499<span class="text-lg font-normal">/mo</span></p>
+        <ul class="text-gray-300 text-left mb-6 space-y-2">
+          <li>✔ Everything in Growth</li>
+          <li>✔ Custom Strategy</li>
+          <li>✔ Weekly Reporting</li>
+          <li>✔ Priority Support</li>
+        </ul>
+        <button class="bg-green-500 hover:bg-green-600 text-black font-semibold px-6 py-3 rounded-full transition">
+          <a href="https://www.instagram.com/lightningroove7_?igsh=aDhkcWw0Z2l6OWdw" target="_blank" class="block w-full h-full">Choose Plan</a>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-8 text-center text-gray-400 text-sm">
+    <div class="flex justify-center space-x-6 mb-4">
+      <a href="#" class="hover:text-white">Instagram</a>
+      <a href="#" class="hover:text-white">Twitter</a>
+      <a href="#" class="hover:text-white">LinkedIn</a>
+    </div>
+    <p>© 2025 LightningRoove Media. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
